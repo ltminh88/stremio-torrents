@@ -1,11 +1,12 @@
 {
   "name": "stremio-torrents",
   "version": "1.0.0",
-  "description": "Stremio addon tổng hợp torrent từ YTS, EZTV, ThePirateBay, SolidTorrents",
+  "description": "Stremio addon tổng hợp torrent từ nhiều nguồn (YTS, EZTV, ThePirateBay, TheRARBG, Knaben, ...)",
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"

@@ -11,23 +11,29 @@ import * as tpb from "./lib/sources/tpb.js";
 import * as solidtorrents from "./lib/sources/solidtorrents.js";
 import * as torrentscsv from "./lib/sources/torrentscsv.js";
 import * as knaben from "./lib/sources/knaben.js";
+import * as therarbg from "./lib/sources/therarbg.js";
+import * as limetorrents from "./lib/sources/limetorrents.js";
+import * as nyaa from "./lib/sources/nyaa.js";
+import * as torrentio from "./lib/sources/torrentio.js";
 import * as catalog from "./lib/catalog.js";
 
 const { addonBuilder } = sdk;
 
-// Knaben + torrentscsv thân thiện datacenter IP (sống trên Render);
-// tpb/solidtorrents chỉ sống khi chạy local (auto-skip nếu bị 403).
-const SOURCES = [yts, eztv, torrentscsv, knaben, tpb, solidtorrents];
+// Nguồn nào bị chặn IP datacenter (403) thì tự bỏ qua. Khử trùng giữ nguồn đứng trước.
+const SOURCES = [
+  yts, eztv, tpb, therarbg, torrentscsv, knaben,
+  limetorrents, nyaa, solidtorrents, torrentio,
+];
 const MAX_STREAMS = 40;
 const CACHE_TTL = 30 * 60 * 1000; // 30 phút
 const streamCache = new Map();
 
 const manifest = {
   id: "community.torrentsearch",
-  version: "1.2.0",
+  version: "1.3.0",
   name: "Torrent Search",
   description:
-    "Tổng hợp torrent từ YTS, EZTV, TorrentsCSV, Knaben, ThePirateBay, SolidTorrents. Tự tìm nguồn cho phim/series (IMDB) + có ô Search torrent trực tiếp: gõ từ khoá ra danh sách, bấm phát ngay.",
+    "Tổng hợp torrent từ YTS, EZTV, ThePirateBay, TheRARBG, TorrentsCSV, Knaben, LimeTorrents, Nyaa, SolidTorrents, Torrentio. Tự tìm nguồn cho phim/series (IMDB) + có ô Search torrent trực tiếp: gõ từ khoá ra danh sách, bấm phát ngay.",
   resources: ["stream", "catalog", "meta"],
   types: ["movie", "series"],
   idPrefixes: ["tt", catalog.ID_PREFIX],
@@ -58,6 +64,7 @@ function toStream(t) {
       t.size
     )}   ⚡ ${quality}${t.verified ? "   ✔ verified" : ""}`,
     infoHash: t.infoHash,
+    ...(t.fileIdx !== undefined && { fileIdx: t.fileIdx }),
     sources: [
       `dht:${t.infoHash}`,
       ...TRACKERS.map((tr) => `tracker:${tr}`),
