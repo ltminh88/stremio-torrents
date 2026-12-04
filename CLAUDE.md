@@ -33,9 +33,8 @@ Giữ mỗi file code < 200 dòng.
 
 ## Nguồn torrent — GOTCHA quan trọng
 
-- **Datacenter-safe (đã xác nhận sống trên Render):** `knaben`, `torrentscsv`, `yts`. Nhãn Knaben hiện kèm tracker gốc (`Knaben/The Pirate Bay`...) — TPB trên Render chủ yếu đến qua đường này.
-- **Bị 403 trên Render (log xác nhận), chạy tốt ở LOCAL:** `tpb` (apibay.org), `solidtorrents`. `tpb.js` tự lùi về mirror HTML `thepiratebay10.info` khi apibay lỗi.
-- **Thêm ở v1.3, chưa xác nhận trên Render:** `therarbg` (JSON, tìm theo IMDB id), `limetorrents` (RSS, hay treo → timeout 6s không retry), `nyaa` (RSS, anime), `torrentio` (gọi addon Torrentio làm nguồn thượng lưu, có `fileIdx` cho season pack). Xem log Render (`Source lỗi: HTTP 403 ...`) để biết nguồn nào bị chặn.
+- **Sống trên Render (log xác nhận 2026-12-04):** `knaben`, `torrentscsv`, `yts`, `torrentio` (gọi addon Torrentio làm nguồn thượng lưu, có `fileIdx` cho season pack), `nyaa` (RSS, anime), `tpb` qua mirror HTML `thepiratebay10.info` (15 kết quả/trang). Nhãn Knaben kèm tracker gốc (`Knaben/The Pirate Bay`...).
+- **Bị 403 trên Render, chỉ chạy ở LOCAL (tự bỏ qua khi lỗi):** `apibay.org` (API chính của `tpb`, nên `tpb.js` lùi về mirror), `solidtorrents`, `therarbg` (JSON, tìm theo IMDB id), `limetorrents` (RSS, hay treo → timeout 6s không retry). Xem log Render (`Source lỗi: HTTP 403 ...`) để kiểm tra lại.
 - **Catalog** dùng các nguồn có `search(query)`: `CATALOG_SOURCES` trong `catalog.js`. Nguồn lỗi tự bỏ qua.
 - **Thứ tự `SOURCES` quyết định nhãn:** khử trùng theo infoHash giữ nguồn đứng trước.
 - BT4G có RSS nhưng không có số seeds → không dùng.
